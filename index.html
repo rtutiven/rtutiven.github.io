@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raymond Tutiven</title>
+<meta name="description" content="Raymond Tutiven: Quantitative Finance at Stevens. Trading systems, valuation and research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"]{
+  --bg:#0B0C0E; --dot:#1C1F24; --card:#111316; --card2:#16191D; --line:#23272E; --ink:#ECEEF1; --muted:#8B929C; --faint:#5C626B;
+  --acc:#5EEAD4; --acc-ink:#062320; --candle-w:#F2F4F7; --candle-b:#5EEAD4; --gold:#F5C451; --pos:#4ADE80; --neg:#F87171; --blue:#60A5FA;
+}
+:root[data-theme="light"]{
+  --bg:#F5F5F2; --dot:#DCDCD6; --card:#FFFFFF; --card2:#F3F3EF; --line:#E1E1DB; --ink:#14161A; --muted:#5E646D; --faint:#8D929A;
+  --acc:#0F8F7E; --acc-ink:#FFFFFF; --candle-w:#14161A; --candle-b:#0F8F7E; --gold:#A86E00; --pos:#15803D; --neg:#B91C1C; --blue:#1D4ED8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;
+  background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;transition:background-color .2s,color .2s}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
+nav .name{font:600 14px "IBM Plex Mono",monospace;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;align-items:center;gap:16px;font:400 13px "IBM Plex Mono",monospace;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+#theme{font:400 12px "IBM Plex Mono",monospace;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+#theme:hover{color:var(--ink)}
+
+/* common */
+main{padding:34px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;position:relative;transition:border-color .2s, transform .2s}
+.card.node:hover,.card.node.focus{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.card.live{border-color:color-mix(in srgb,var(--pos) 55%,var(--line))}
+.card.feature{border-color:color-mix(in srgb,var(--acc) 70%,var(--line))}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.lbl .sq{display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:8px;vertical-align:1px}
+.lbl .right{letter-spacing:.4px;text-transform:none;color:var(--faint)}
+h1{font-size:clamp(34px,7vw,46px);line-height:1.08;margin:0 0 16px;font-weight:700;letter-spacing:-.8px}
+h2{font-size:clamp(24px,4.6vw,30px);margin:0 0 10px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+h2 .when{font-size:15px;color:var(--faint);font-weight:500;letter-spacing:0;margin-left:6px}
+.date{font:400 14px "IBM Plex Mono",monospace;color:var(--faint);margin:0 0 14px}
+p{margin:0 0 14px}
+.lead{font-size:18px;color:var(--muted)}
+.muted{color:var(--muted)}
+.school{font:400 13.5px "IBM Plex Mono",monospace;color:var(--faint);margin:0 0 12px}
+.status{display:flex;gap:10px;align-items:flex-start;font:400 13.5px "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:20px}
+.status i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-top:7px;box-shadow:0 0 0 0 color-mix(in srgb,var(--pos) 60%,transparent);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px "IBM Plex Mono",monospace;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s, transform .15s}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.btn svg{width:15px;height:15px}
+.pill{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.3px;text-transform:none;border-radius:999px;padding:3px 10px;border:1px solid}
+.pill.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.pill.pos{color:var(--pos);border-color:color-mix(in srgb,var(--pos) 45%,transparent);background:color-mix(in srgb,var(--pos) 10%,transparent)}
+.pill.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font:400 12.5px "IBM Plex Mono",monospace;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+ul.pts{margin:0 0 4px;padding-left:18px}
+ul.pts li{margin:6px 0}
+code{font:400 .88em "IBM Plex Mono",monospace;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* json block */
+.json{margin-top:24px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;font:400 14px/1.75 "IBM Plex Mono",monospace;color:var(--faint);overflow-x:auto}
+.json .k{color:var(--faint)}
+.json .s{color:var(--gold)}
+.json .n{color:var(--acc)}
+
+/* stat grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
+.grid div{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid div:nth-child(2n){border-right:none}
+.grid div:nth-last-child(-n+2){border-bottom:none}
+.grid small{display:block;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:1.3px;color:var(--faint);text-transform:uppercase;margin-bottom:4px}
+.grid b{font-size:18px;font-weight:600}
+.grid b.g{color:var(--gold)} .grid b.p{color:var(--pos)}
+
+/* connector: candlesticks */
+.conn{display:flex;justify-content:center;height:90px}
+.conn svg{height:90px;width:40px;overflow:visible}
+.conn .spine{stroke:var(--line);stroke-width:2}
+.conn .cd line{stroke-width:1.6}
+.conn .cd.w line{stroke:var(--candle-w)} .conn .cd.w rect{fill:var(--candle-w)}
+.conn .cd.b line{stroke:var(--candle-b)} .conn .cd.b rect{fill:var(--candle-b)}
+.conn .cd{transform-box:fill-box;transform-origin:center;transform:scaleY(0);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1) var(--d),opacity .3s var(--d)}
+.conn.in .cd{transform:scaleY(1);opacity:1}
+.conn .spk{fill:rgba(255,255,255,.55);opacity:0;transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite var(--t)}
+:root[data-theme="light"] .conn .spk{fill:rgba(37,99,235,.35)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+
+/* section divider */
+.divider{display:flex;align-items:center;gap:12px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:1.6px;color:var(--faint);margin:6px 0 16px}
+.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* hobby cards */
+.hobbies{display:grid;gap:14px;margin-top:18px}
+.hob{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.hob::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--bar,var(--acc))}
+.hob .top{display:flex;justify-content:space-between;font:500 11px "IBM Plex Mono",monospace;letter-spacing:1.3px;color:var(--faint);text-transform:uppercase}
+.hob h3{margin:8px 0 2px;font-size:22px;font-weight:700;color:var(--bar,var(--acc))}
+.hob .sub{font:400 12.5px "IBM Plex Mono",monospace;color:var(--faint);margin:0 0 14px}
+svg.viz{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button{font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}
+.chips button.on{color:var(--bar,var(--acc));border-color:var(--bar,var(--acc))}
+.readout{font:400 12.5px "IBM Plex Mono",monospace;color:var(--muted);margin-top:10px;min-height:20px}
+
+/* contact */
+.emailbox{display:inline-flex;align-items:center;gap:10px;font:400 14px "IBM Plex Mono",monospace;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:6px 0 16px}
+.emailbox button{font:400 12px "IBM Plex Mono",monospace;color:var(--faint);background:none;border:none;cursor:pointer}
+.emailbox button:hover{color:var(--ink)}
+.hr{height:1px;background:var(--line);margin:22px 0 18px}
+
+footer{padding:30px 0 50px;text-align:center;font:400 12px "IBM Plex Mono",monospace;color:var(--faint)}
+kbd{font:500 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}.conn .cd{transform:none;opacity:1}.conn .spk{animation:none;opacity:.6}}
+@media (max-width:600px){
+  nav .links .hide{display:none}
+  .card{padding:22px 18px 20px}
+  .json{font-size:12.5px;padding:14px}
+  .keys{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Raymond Tutiven</a>
+    <div class="links">
+      <a href="https://github.com/rtutiven" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/raymond-tutiven-5a7147311" target="_blank" rel="noopener">LinkedIn</a>
+      <button id="theme" type="button">☼ dark</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- ABOUT -->
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>About</span><span class="right">Jersey City, NJ · Hoboken, NJ</span></div>
+    <h1>Raymond Tutiven</h1>
+    <p class="lead">I love working on both sides of finance, equity and quant. I build valuation models, create prediction and trading systems in Python, and use AI tools for financial research, efficiency, and honestly just for the fun of it. I have a really creative mind, so I'm always coming up with new projects and new ways to look at a problem.</p>
+    <p class="school">🎓 B.S. Quantitative Finance · Stevens Institute of Technology · Data Analytics concentration · Class of 2028</p>
+    <div class="status"><i></i><span>Open to Summer 2027 internships in quant, investment research &amp; finance</span></div>
+    <div class="btns">
+      <a class="btn solid" href="mailto:rtutiven66@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>rtutiven66@gmail.com</a>
+      <a class="btn" href="https://github.com/rtutiven" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.4 18 4.7 18 4.7c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/raymond-tutiven-5a7147311" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+    </div>
+    <div class="json">{<br>
+      &nbsp;&nbsp;<span class="k">gpa:</span> <span class="s">"3.0 / 4.0"</span>,<br>
+      &nbsp;&nbsp;<span class="k">focus:</span> <span class="s">"quant finance + equity research + data + code"</span>,<br>
+      &nbsp;&nbsp;<span class="k">externship:</span> <span class="s">"Professional Award, DCF/comps/precedents"</span>,<br>
+      &nbsp;&nbsp;<span class="k">projects:</span> [<span class="s">"Signal &amp; State Analytics"</span>],<br>
+      &nbsp;&nbsp;<span class="k">research:</span> [<span class="s">"CEO pay in the AI era"</span>, <span class="s">"concentrated positions"</span>],<br>
+      &nbsp;&nbsp;<span class="k">languages:</span> [<span class="s">"English"</span>, <span class="s">"Spanish"</span>],<br>
+      &nbsp;&nbsp;<span class="k">building:</span> <span class="s">"rebuilding Morgan Stanley's 1980s pairs trade, does the edge still exist?"</span><br>
+    }</div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <!-- OFF THE CLOCK -->
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Outside class</span></div>
+    <p class="mono muted" style="font-size:13px;margin:-6px 0 10px">swimming · building worlds · markets</p>
+    <h2>What keeps me busy.</h2>
+
+    <div class="hobbies">
+      <!-- swimming -->
+      <div class="hob" style="--bar:var(--blue)">
+        <div class="top"><span>Swimming</span><span class="pill" style="color:var(--blue);border-color:color-mix(in srgb,var(--blue) 45%,transparent);background:color-mix(in srgb,var(--blue) 10%,transparent)">former team leader</span></div>
+        <h3>The fast lane</h3>
+        <p class="sub">always in the water · fastest 8 laps freestyle: 2:02.14</p>
+        <svg class="viz" viewBox="0 0 600 170" id="pool">
+          <rect x="0" y="0" width="600" height="150" rx="10" fill="color-mix(in srgb, var(--blue) 14%, transparent)"/>
+          <g stroke="color-mix(in srgb, var(--blue) 45%, transparent)" stroke-width="2" stroke-dasharray="6 8">
+            <line x1="10" y1="37" x2="590" y2="37"/><line x1="10" y1="75" x2="590" y2="75"/><line x1="10" y1="113" x2="590" y2="113"/>
+          </g>
+          <rect x="22" y="56" width="556" height="38" rx="6" fill="color-mix(in srgb, var(--blue) 12%, transparent)" stroke="color-mix(in srgb, var(--blue) 60%, transparent)"/>
+          <g id="swimmers"></g>
+          <text x="10" y="166" fill="var(--faint)" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" id="lapText">lap 0 / 8</text>
+          <text x="590" y="166" fill="var(--blue)" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="17" font-weight="600" text-anchor="end" id="clock">0:00.00</text>
+        </svg>
+        <div class="grid" style="margin-top:14px">
+          <div><small>Role</small><b>Former team leader</b></div>
+          <div><small>Favorite strokes</small><b>Free · Breast</b></div>
+          <div><small>Race</small><b>8 laps free</b></div>
+          <div><small>Fastest time</small><b style="color:var(--blue)">2:02.14</b></div>
+        </div>
+        <div class="chips"><button class="on" id="replay">▶ replay race</button></div>
+      </div>
+
+      <!-- building -->
+      <div class="hob" style="--bar:var(--gold)">
+        <div class="top"><span>Game dev · 3D</span><span>AI-assisted</span></div>
+        <h3>Building worlds</h3>
+        <p class="sub">3D models, game worlds &amp; effects, made with AI · Blender · Roblox Studio</p>
+        <svg class="viz" viewBox="0 0 600 260" id="voxel"></svg>
+        <div class="grid" style="margin-top:14px">
+          <div><small>Tools</small><b>Blender · Roblox Studio</b></div>
+          <div><small>Workflow</small><b>AI agents + me</b></div>
+          <div><small>Making</small><b>Voxel worlds · VFX</b></div>
+          <div><small>Code</small><b>Luau · Python</b></div>
+        </div>
+        <div class="chips"><button class="on" id="rebuild">▶ rebuild</button><button id="spin">⟳ rotate</button></div>
+      </div>
+
+      <!-- markets -->
+      <div class="hob" style="--bar:var(--pos)">
+        <div class="top"><span>Markets</span><span>futures · crypto</span></div>
+        <h3>Reading the tape</h3>
+        <p class="sub" style="margin:0 0 4px">Trading takes discipline, but I love talking about it.</p>
+        <p class="sub">futures · crypto · price action &amp; market structure · hover a candle</p>
+        <svg class="viz" viewBox="0 0 600 180" id="candles"></svg>
+        <div class="readout" id="candleread">Illustrative chart, not real data.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <div class="divider">EXPERIENCE · 03</div>
+
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Experience</span><span class="pill gold">Professional Award</span></div>
+    <h2>Investing &amp; Financial Modeling <span class="when">Extern</span></h2>
+    <p class="date">Dec 2025 – Feb 2026 · Remote</p>
+    <p>Did full equity research on a public tech software company, from its 10-Ks and investor presentations to its competitive position and the macro backdrop, then built the models to decide if it was worth owning.</p>
+    <div class="grid">
+      <div><small>Models</small><b>DCF · Comps · Precedents</b></div>
+      <div><small>Call</small><b>Long / Short memo</b></div>
+      <div><small>Ratios</small><b>ROIC · margins · leverage</b></div>
+      <div><small>Result</small><b class="g">Professional Award</b></div>
+    </div>
+    <div class="tags"><span>Excel</span><span>SEC filings</span><span>valuation</span><span>equity research</span></div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Experience</span><span class="pill acc">contract</span></div>
+    <h2>AI Training Data Contributor <span class="when">Outlier</span></h2>
+    <p class="date">Apr 2026 – Sept 2026 · Remote</p>
+    <p>Reviewed and compared AI-generated text, image, and video outputs across multiple projects, scoring them against detailed rubrics for accuracy, quality, and guideline compliance, and flagging where models went wrong, including multimodal agent evaluation.</p>
+    <div class="tags"><span>AI evaluation</span><span>rubric scoring</span><span>side-by-side review</span><span>multimodal</span></div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Experience</span><span class="pill acc">key holder</span></div>
+    <h2>Sales Associate <span class="when">Abercrombie &amp; Fitch</span></h2>
+    <p class="date">Mar 2024 – Oct 2025 · Hoboken, NJ</p>
+    <p>Handled the register, returns, and cash accurately while helping customers every day, and was trusted as a key holder to supervise fitting rooms, track merchandise, and support loss prevention.</p>
+    <div class="tags"><span>customer service</span><span>operations</span><span>trust</span></div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <div class="divider">PROJECTS · 01</div>
+
+  <section class="card node live reveal">
+    <div class="lbl"><span><span class="sq"></span>Project</span><span class="pill pos">live dashboard</span></div>
+    <h2>Signal &amp; State Analytics</h2>
+    <p class="date">Sept 2026 – Oct 2026</p>
+    <p>A regime-switching trading system. A Gaussian Hidden Markov Model reads daily returns, volatility, and trend to label the market <b style="color:var(--pos)">bull</b>, <b style="color:var(--gold)">sideways</b>, or <b style="color:var(--neg)">bear</b>, then routes capital among momentum, mean-reversion, and pairs-trading strategies across stocks, ETFs, and crypto.</p>
+    <ul class="pts muted">
+      <li>Walk-forward: retrains every quarter on the past three years only, with next-day execution, trading costs, and volatility targeting.</li>
+      <li>Tests rewrite every future price and confirm no past signal moves, so there's no look-ahead bias.</li>
+      <li>Streamlit dashboard with live data, plain-English explanations under every chart, and a $10K paper account.</li>
+    </ul>
+    <div class="grid">
+      <div><small>Max drawdown</small><b class="p">−15.5%</b> <span class="muted mono" style="font-size:13px">vs −33.7% SPY</span></div>
+      <div><small>Volatility</small><b class="p">9.9%</b> <span class="muted mono" style="font-size:13px">vs 18.1%</span></div>
+      <div><small>CAGR</small><b>7.2%</b> <span class="muted mono" style="font-size:13px">vs 15.3% SPY</span></div>
+      <div><small>Tests</small><b class="g">16 / 16 passing</b></div>
+    </div>
+    <p class="muted" style="font-size:14.5px;margin:14px 0 0">Honest read (SPY, 2017–2026): it cut risk sharply but earned less than buy-and-hold. Momentum carried it; mean reversion and pairs dragged it. That's what I'm fixing next.</p>
+    <div class="tags"><span>Python</span><span>hmmlearn</span><span>pandas</span><span>Streamlit</span><span>Plotly</span><span>pytest</span></div>
+    <!-- add when the repo is public: <div class="btns" style="margin-top:16px"><a class="btn" href="https://github.com/rtutiven/signal-state-analytics" target="_blank" rel="noopener">repo ↗</a></div> -->
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+    <div class="divider">RESEARCH · 02</div>
+
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Research</span><span class="right">Stevens faculty research</span></div>
+    <h2>CEO Compensation in the AI Era</h2>
+    <p class="date">Jul 2026 – Sept 2026</p>
+    <p>Compiled and cleaned education and career-history data on S&amp;P 500 CEOs for an empirical study of how AI adoption and firm productivity drive executive pay.</p>
+    <div class="tags"><span>Excel</span><span>Bloomberg</span><span>data cleaning</span></div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Research</span><span class="right">Stevens faculty research</span></div>
+    <h2>Managing Concentrated Stock Positions</h2>
+    <p class="date">Mar 2025 – Sept 2025</p>
+    <p>Tracked insider and institutional holdings in five Russell 3000 companies to study how investors handle concentration through diversification, hedging, and long-term holding.</p>
+    <div class="grid">
+      <div><small>Companies</small><b>MS · NTAP · NFLX · NEM · NEE</b></div>
+      <div><small>Tools</small><b>Bloomberg · Capital IQ</b></div>
+    </div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <!-- SKILLS -->
+  <section class="card node reveal">
+    <div class="lbl"><span><span class="sq"></span>Skills</span></div>
+    <p class="mono muted" style="font-size:12px;letter-spacing:1.4px;margin:0 0 8px">PROGRAMMING</p>
+    <div class="tags" style="margin-top:0"><span>Python</span><span>pandas</span><span>NumPy</span><span>hmmlearn</span><span>Streamlit</span><span>R</span><span>C++</span><span>Java</span></div>
+    <p class="mono muted" style="font-size:12px;letter-spacing:1.4px;margin:20px 0 8px">FINANCE TOOLS</p>
+    <div class="tags" style="margin-top:0"><span>Bloomberg Terminal</span><span>S&amp;P Capital IQ</span><span>Excel modeling</span><span>Bloomberg Market Concepts</span></div>
+    <p class="mono muted" style="font-size:12px;letter-spacing:1.4px;margin:20px 0 8px">COURSEWORK</p>
+    <div class="tags" style="margin-top:0"><span>Probability</span><span>Statistics</span><span>Time Series</span><span>Derivatives</span><span>Financial Statement Analysis</span><span>Data Analytics &amp; ML</span><span>Algorithms (C++)</span></div>
+    <p class="mono muted" style="font-size:12px;letter-spacing:1.4px;margin:20px 0 8px">LANGUAGES</p>
+    <div class="tags" style="margin-top:0"><span>English</span><span>Spanish (fluent)</span></div>
+  </section>
+
+  <div class="conn"><svg viewBox="0 0 40 90"><path class="spk" style="--t:0s" d="M-6 13 Q-6 18 -1 18 Q-6 18 -6 23 Q-6 18 -11 18 Q-6 18 -6 13Z"/><path class="spk" style="--t:0.9s" d="M-2 58.5 Q-2 62 1.5 62 Q-2 62 -2 65.5 Q-2 62 -5.5 62 Q-2 62 -2 58.5Z"/><path class="spk" style="--t:0.5s" d="M46 25.5 Q46 30 50.5 30 Q46 30 46 34.5 Q46 30 41.5 30 Q46 30 46 25.5Z"/><path class="spk" style="--t:1.4s" d="M42 71 Q42 74 45 74 Q42 74 42 77 Q42 74 39 74 Q42 74 42 71Z"/><path class="spk" style="--t:1.8s" d="M-10 39.5 Q-10 42 -7.5 42 Q-10 42 -10 44.5 Q-10 42 -12.5 42 Q-10 42 -10 39.5Z"/><path class="spk" style="--t:0.2s" d="M50 49.5 Q50 52 52.5 52 Q50 52 50 54.5 Q50 52 47.5 52 Q50 52 50 49.5Z"/><line class="spine" x1="20" y1="0" x2="20" y2="90"/><g class="cd w" style="--d:0s"><line x1="12" y1="8" x2="12" y2="34"/><rect x="8.5" y="14" width="7" height="13" rx="1"/></g><g class="cd b" style="--d:.15s"><line x1="28" y1="30" x2="28" y2="60"/><rect x="24.5" y="36" width="7" height="16" rx="1"/></g><g class="cd w" style="--d:.3s"><line x1="12" y1="56" x2="12" y2="84"/><rect x="8.5" y="62" width="7" height="13" rx="1"/></g></svg></div>
+
+  <!-- CONTACT -->
+  <section class="card node feature reveal">
+    <div class="lbl"><span><span class="sq"></span>Contact</span></div>
+    <h2>Let's talk.</h2>
+    <p class="muted">Email or LinkedIn is the fastest way to reach me.</p>
+    <div class="emailbox"><span>rtutiven66@gmail.com</span><button type="button" id="copy">⧉ copy</button></div>
+    <div class="btns">
+            <a class="btn solid" href="https://www.linkedin.com/in/raymond-tutiven-5a7147311" target="_blank" rel="noopener">LinkedIn →</a>
+      <a class="btn" href="https://github.com/rtutiven" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="hr"></div>
+    <p style="margin:0 0 8px"><b>What I like working on:</b> <span class="muted">trading systems, valuation, and data collection and cleaning, taking messy data and turning it into something people can act on.</span></p>
+    <p style="margin:0"><b>Always down to talk about:</b> <span class="muted">markets, futures and crypto, and the last model that didn't work the way I expected.</span></p>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 Raymond Tutiven</div>
+  <div class="keys" style="margin-top:8px"><kbd>J</kbd>/<kbd>K</kbd> step through · <kbd>T</kbd> theme · <kbd>C</kbd> copy email</div>
+</footer>
+
+<script>
+(function(){
+  const root = document.documentElement, themeBtn = document.getElementById('theme');
+  const setTheme = t => { root.dataset.theme = t; themeBtn.textContent = (t === 'dark' ? '☼ dark' : '☾ light'); try{ localStorage.setItem('rt-theme', t) }catch(e){} };
+  try{ const t = localStorage.getItem('rt-theme'); if (t) setTheme(t); }catch(e){}
+  themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+  const email = 'rtutiven66@gmail.com', copyBtn = document.getElementById('copy');
+  function copyEmail(){
+    const done = () => { copyBtn.textContent = '✓ copied'; setTimeout(() => copyBtn.textContent = '⧉ copy', 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(done, done); else done();
+  }
+  copyBtn.onclick = copyEmail;
+
+  // reveal + connectors
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15});
+  document.querySelectorAll('.reveal,.conn').forEach(el => io.observe(el));
+
+  // J/K/T/C
+  const nodes = [...document.querySelectorAll('.node')]; let idx = -1;
+  function step(d){ idx = Math.max(0, Math.min(nodes.length-1, idx+d)); nodes.forEach(n=>n.classList.remove('focus')); nodes[idx].classList.add('focus'); nodes[idx].scrollIntoView({behavior:'smooth',block:'center'}); }
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k==='j') step(1); else if (k==='k') step(-1); else if (k==='t') themeBtn.click(); else if (k==='c') copyEmail();
+  });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const a in attrs) n.setAttribute(a, attrs[a]); if (parent) parent.appendChild(n); return n; };
+
+  // pool: race replay (8 laps in 2:02, sped up)
+  const sw = document.getElementById('swimmers'), lapText = document.getElementById('lapText'), clockEl = document.getElementById('clock');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = 30, R = 570, LAPS = 8, RACE = 122.14, PLAY = 9;   // race seconds, replay seconds
+  const lanes = [{y:18,pace:1.10},{y:75,pace:1,me:true},{y:94,pace:1.06},{y:132,pace:1.15}].filter((l,i)=>i!==2);
+  const ss = lanes.map(l => ({...l,
+    t: el('line', {x1:0,y1:l.y,x2:0,y2:l.y,stroke:'var(--blue)','stroke-width':l.me?4:3,'stroke-linecap':'round',opacity:l.me?.5:.25}, sw),
+    g: el('circle', {cx:L,cy:l.y,r:l.me?9:6,fill:l.me?'var(--blue)':'color-mix(in srgb, var(--blue) 55%, transparent)'}, sw)}));
+  const meLabel = el('text', {x:L,y:62,'text-anchor':'middle',fill:'var(--blue)','font-family':'IBM Plex Mono, ui-monospace, monospace','font-size':12,'font-weight':600}, sw); meLabel.textContent = 'me';
+  let start = null;
+  const fmt = t => Math.floor(t/60) + ':' + (t%60).toFixed(2).padStart(5,'0');
+  function frame(now){
+    if (start === null) start = now;
+    const e = Math.min((now - start)/1000, PLAY);
+    ss.forEach(s => {
+      const prog = Math.min(e / (PLAY * s.pace) * LAPS, LAPS);
+      const lap = Math.floor(prog), f = prog - lap, dir = lap % 2 === 0 ? 1 : -1;
+      const x = prog >= LAPS ? (LAPS % 2 ? R : L) : (dir > 0 ? L + f*(R-L) : R - f*(R-L));
+      s.g.setAttribute('cx', x); s.t.setAttribute('x1', x - dir*10); s.t.setAttribute('x2', x - dir*44);
+      if (s.me){ meLabel.setAttribute('x', x); lapText.textContent = 'lap ' + Math.min(LAPS, Math.floor(prog) + (prog < LAPS ? 1 : 0)) + ' / 8'; clockEl.textContent = prog >= LAPS ? '2:02.14 ✓' : fmt(e / PLAY * RACE); }
+    });
+    if (e < PLAY * 1.15) requestAnimationFrame(frame);
+  }
+  function race(){ start = null; requestAnimationFrame(frame); }
+  document.getElementById('replay').onclick = race;
+  if (reduce){ start = -1e9; frame(0); } else {
+    const pio = new IntersectionObserver(es => { if (es[0].isIntersecting){ race(); pio.disconnect(); } }, {threshold:.5});
+    pio.observe(document.getElementById('pool'));
+  }
+
+  // voxel island (isometric), builds block by block
+  const vx = document.getElementById('voxel');
+  const T = 22, OX = 300, OY = 92;            // tile size, origin
+  const C = {grass:['#6FCF6B','#4EA84A','#3E8A3B'], dirt:['#B9875A','#94683F','#7A5532'], stone:['#9AA3AE','#7B838D','#646B74'],
+             wood:['#A9733F','#86592F','#6E4925'], leaf:['#5BD48F','#3FAF70','#33925C'], water:['#5EC8F0','#3EA6D2','#3290B8'], glow:['#F5C451','#D9A436','#B98A27']};
+  function island(){
+    const b = [];
+    for (let x=-3;x<=3;x++) for (let y=-3;y<=3;y++){
+      const d = Math.abs(x)+Math.abs(y); if (d>4) continue;
+      b.push([x,y,0,'stone']); if (d<=3) b.push([x,y,1,'dirt']); if (d<=3) b.push([x,y,2,(x===2&&y===-1)||(x===2&&y===0)?'water':'grass']);
+    }
+    [[-1,-1,3],[-1,-1,4],[-1,-1,5]].forEach(p=>b.push([...p,'wood']));
+    [[-1,-1,6],[-2,-1,5],[0,-1,5],[-1,-2,5],[-1,0,5],[-2,-1,6],[0,-1,6],[-1,-2,6],[-1,0,6],[-1,-1,7]].forEach(p=>b.push([...p,'leaf']));
+    [[1,1,3],[1,1,4]].forEach(p=>b.push([...p,'stone'])); b.push([1,1,5,'glow']);
+    return b;
+  }
+  let blocks = island(), rot = 0, timers = [];
+  const rotP = ([x,y]) => [[x,y],[-y,x],[-x,-y],[y,-x]][rot];
+  function proj(x,y,z){ return [OX + (x - y)*T, OY + (x + y)*T*0.5 - z*T*0.62 + 60]; }
+  function draw(animate){
+    timers.forEach(clearTimeout); timers = []; vx.innerHTML = '';
+    const list = blocks.map(b => { const [x,y] = rotP(b); return {x,y,z:b[2],m:b[3]}; })
+      .sort((a,b)=> (a.z - b.z) || ((a.x + a.y) - (b.x + b.y)));
+    const shadow = el('ellipse', {cx:OX, cy:OY+122, rx:150, ry:26, fill:'rgba(0,0,0,.25)'}, vx);
+    list.forEach((b, i) => {
+      const [cx,cy] = proj(b.x,b.y,b.z), c = C[b.m], h = T*0.62;
+      const g = el('g', {style:'cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s'}, vx);
+      el('polygon', {points:`${cx},${cy-T*.5} ${cx+T},${cy} ${cx},${cy+T*.5} ${cx-T},${cy}`, fill:c[0]}, g);
+      el('polygon', {points:`${cx-T},${cy} ${cx},${cy+T*.5} ${cx},${cy+T*.5+h} ${cx-T},${cy+h}`, fill:c[1]}, g);
+      el('polygon', {points:`${cx+T},${cy} ${cx},${cy+T*.5} ${cx},${cy+T*.5+h} ${cx+T},${cy+h}`, fill:c[2]}, g);
+      if (b.m === 'glow') el('circle', {cx, cy:cy-4, r:16, fill:'rgba(245,196,81,.25)'}, g);
+      g.addEventListener('mouseenter', () => g.style.transform = 'translateY(-6px)');
+      g.addEventListener('mouseleave', () => g.style.transform = '');
+      if (animate && !reduce){ g.style.opacity = 0; g.style.transform = 'translateY(-40px)';
+        timers.push(setTimeout(() => { g.style.opacity = 1; g.style.transform = ''; }, 25*i)); }
+    });
+  }
+  document.getElementById('rebuild').onclick = () => draw(true);
+  document.getElementById('spin').onclick = () => { rot = (rot + 1) % 4; draw(false); };
+  draw(false);
+  const vio = new IntersectionObserver(es => { if (es[0].isIntersecting){ draw(true); vio.disconnect(); } }, {threshold:.4});
+  vio.observe(vx);
+
+  // candles (illustrative)
+  const cs = document.getElementById('candles'), cr = document.getElementById('candleread');
+  let p = 100, seed = 7; const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
+  const data = []; for (let i = 0; i < 28; i++){ const o = p, c = o + (rnd()-.47)*6, hi = Math.max(o,c) + rnd()*2.5, lo = Math.min(o,c) - rnd()*2.5; data.push({o,c,hi,lo}); p = c; }
+  const max = Math.max(...data.map(d=>d.hi)), min = Math.min(...data.map(d=>d.lo)), Y = v => 165 - (v-min)/(max-min)*150;
+  for (let i = 1; i < 4; i++) el('line', {x1:0, x2:600, y1:i*45, y2:i*45, stroke:'var(--line)', 'stroke-dasharray':'3 6'}, cs);
+  data.forEach((d, i) => {
+    const x = 12 + i*21, up = d.c >= d.o, col = up ? 'var(--pos)' : 'var(--neg)', g = el('g', {style:'cursor:crosshair'}, cs);
+    el('rect', {x:x-6, y:0, width:20, height:180, fill:'transparent'}, g);
+    el('line', {x1:x+4, x2:x+4, y1:Y(d.hi), y2:Y(d.lo), stroke:col, 'stroke-width':1.5}, g);
+    const body = el('rect', {x, y:Y(Math.max(d.o,d.c)), width:9, height:Math.max(2, Math.abs(Y(d.o)-Y(d.c))), fill:col, rx:1.5}, g);
+    const on = () => { cr.innerHTML = 'candle ' + (i+1) + ' · <span style="color:' + col + '">' + (up ? '▲ up' : '▼ down') + '</span> · O ' + d.o.toFixed(1) + ' H ' + d.hi.toFixed(1) + ' L ' + d.lo.toFixed(1) + ' C ' + d.c.toFixed(1) + ' <span style="color:var(--faint)">(illustrative)</span>'; body.setAttribute('stroke','var(--ink)'); };
+    g.addEventListener('mouseenter', on); g.addEventListener('click', on); g.addEventListener('mouseleave', () => body.removeAttribute('stroke'));
+  });
+})();
+</script>
+</body>
+</html>
